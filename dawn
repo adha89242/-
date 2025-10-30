@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>⏳ العد التنازلي حتى يوم السبت</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #0a0f1f, #001f3f);
+      color: #00ffff;
+      font-family: 'Cairo', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+
+    #timer {
+      font-size: 2.5rem;
+      font-weight: bold;
+      letter-spacing: 3px;
+      color: #00ffcc;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 15px 25px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px #00ffff;
+    }
+
+    footer {
+      margin-top: 30px;
+      color: #aaa;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>⏳ العد التنازلي حتى يوم السبت الموافق 1 في الشهر</h1>
+  <div id="timer">جارٍ الحساب...</div>
+
+  <footer>تم الإنشاء بواسطة أدهم 💪</footer>
+
+  <script>
+    // التاريخ المستهدف: يوم السبت 1 في الشهر
+    const now = new Date();
+    const targetDate = new Date(now.getFullYear(), now.getMonth() + 1, 1, 0, 0, 0); 
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = targetDate.getTime() - now;
+
+      if (distance <= 0) {
+        document.getElementById("timer").innerHTML = "🎉 انتهى العد التنازلي!";
+        clearInterval(interval);
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("timer").innerHTML = 
+        `${days} يوم ${hours} ساعة ${minutes} دقيقة ${seconds} ثانية`;
+    }
+
+    const interval = setInterval(updateCountdown, 1000);
+    updateCountdown();
+  </script>
+
+</body>
+</html>
